@@ -18,8 +18,8 @@ public class Day02(ITestOutputHelper testOutputHelper)
         
         // Split in half and check if both halves are equal
         int halfLength = idStr.Length / 2;
-        string firstHalf = idStr.Substring(0, halfLength);
-        string secondHalf = idStr.Substring(halfLength);
+        string firstHalf = idStr[..halfLength];
+        string secondHalf = idStr[halfLength..];
         
         return firstHalf == secondHalf;
     }
@@ -41,7 +41,7 @@ public class Day02(ITestOutputHelper testOutputHelper)
                 continue; // Need at least 2 repetitions
             
             // Check if all parts are equal
-            string firstPart = idStr.Substring(0, d);
+            string firstPart = idStr[..d];
             bool allEqual = true;
             
             for (int i = 1; i < repetitions; i++)
@@ -141,7 +141,7 @@ public class Day02(ITestOutputHelper testOutputHelper)
     {
         string[] lines = InputHelper.ReadInput("02");
         long sum = SumInvalidIds(lines, IsInvalidId);
-        _testOutputHelper.WriteLine(sum.ToString());
+        _testOutputHelper.WriteLine(sum);
     }
 
     [Fact]
@@ -149,6 +149,6 @@ public class Day02(ITestOutputHelper testOutputHelper)
     {
         string[] lines = InputHelper.ReadInput("02");
         long sum = SumInvalidIds(lines, IsInvalidIdPart2);
-        _testOutputHelper.WriteLine(sum.ToString());
+        _testOutputHelper.WriteLine(sum);
     }
 }
